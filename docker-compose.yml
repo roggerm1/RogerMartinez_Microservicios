@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+
+  productservice:
+    build: ./ProductService
+    ports:
+      - "5244:8080"
+
+  customerservice:
+    build: ./CustomerService
+    ports:
+      - "5008:8080"
+
+  orderservice:
+    build: ./OrderService
+    ports:
+      - "5218:8080"
+
+  gateway:
+    build: ./Gateway
+    ports:
+      - "5193:8080"
+    depends_on:
+      - productservice
+      - customerservice
+      - orderservice
